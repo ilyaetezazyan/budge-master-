@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Budget Master</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0a0a0a;
+      --panel: #0f0f10;
+      --gold: #FFD700;
+      --muted: #bfbfbf;
+      --accent: #1a1a1a;
+      --glass: linear-gradient(180deg, rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0.01));
+    }
+
+    * {
+      box-sizing: border-box
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Montserrat', sans-serif;
+      background: radial-gradient(circle at 10% 10%, rgba(255, 215, 0, 0.02), transparent 10%), var(--bg);
+      color: #eee;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 28px;
+      background: linear-gradient(90deg, rgba(255, 215, 0, 0.06), transparent);
+      border-bottom: 1px solid rgba(255, 215, 0, 0.06)
+    }
+
+    .brand {
+      display: flex;
+      gap: 14px;
+      align-items: center
+    }
+
+    .logo {
+      width: 48px;
+      height: 48px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, var(--gold), #b8860b);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #111;
+      font-weight: 700;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.6)
+    }
+
+    .title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--gold)
+    }
+
+    .tag {
+      color: var(--muted);
+      font-size: 0.9rem
+    }
+
+    nav {
+      display: flex;
+      gap: 8px;
+      align-items: center
+    }
+
+    nav button {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--gold);
+      padding: 8px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all .22s;
+      font-weight: 600
+    }
+    
+    a {
+      text-decoration: none;
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--gold);
+      padding: 8px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all .22s;
+      font-weight: 600
+    }
+    nav button:hover {
+      background: rgba(255, 215, 0, 0.06);
+      transform: translateY(-2px)
+    }
+
+    nav button.active {
+      background: linear-gradient(90deg, rgba(255, 215, 0, 0.06), rgba(255, 215, 0, 0.02));
+      border: 1px solid rgba(255, 215, 0, 0.12)
+    }
+
+    .container {
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      gap: 24px;
+      padding: 28px
+    }
+
+    aside {
+      background: var(--panel);
+      padding: 18px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.03)
+    }
+
+    .userbox {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 14px
+    }
+
+    .avatar {
+      width: 56px;
+      height: 56px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #222, #111);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold);
+      font-weight: 700
+    }
+
+    .small {
+      color: var(--muted);
+      font-size: 0.9rem
+    }
+
+    .navlist {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 8px
+    }
+
+    .navlist button {
+      background: transparent;
+      border: none;
+      color: #ddd;
+      text-align: left;
+      padding: 10px;
+      border-radius: 8px;
+      cursor: pointer
+    }
+
+    .navlist button:hover {
+      background: rgba(255, 255, 255, 0.02)
+    }
+
+    main {
+      padding: 0
+    }
+
+    .panel {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.01), rgba(255, 255, 255, 0.005));
+      padding: 18px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.02);
+      margin-bottom: 18px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.6)
+    }
+
+    h2 {
+      margin: 0 0 8px 0;
+      color: var(--gold)
+    }
+
+    .muted {
+      color: var(--muted)
+    }
+
+    .row {
+      display: flex;
+      gap: 12px;
+      align-items: center
+    }
+
+    .card {
+      flex: 1;
+      padding: 14px;
+      border-radius: 10px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.01), transparent);
+      border: 1px solid rgba(255, 255, 255, 0.02)
+    }
+
+    .bignum {
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: #fff
+    }
+
+    .smalltxt {
+      font-size: 0.9rem;
+      color: var(--muted)
+    }
+
+    /* inputs */
+    label {
+      display: block;
+      font-size: 0.9rem;
+      margin-bottom: 6px;
+      color: var(--muted)
+    }
+
+    input[type="text"],
+    input[type="number"],
+    select {
+      width: 100%;
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.04);
+      background: transparent;
+      color: #fff;
+      margin-bottom: 10px
+    }
+
+    button.cta {
+      background: var(--gold);
+      color: #111;
+      border: none;
+      padding: 10px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 700
+    }
+
+    button.ghost {
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.04);
+      color: var(--muted);
+      padding: 8px;
+      border-radius: 8px;
+      cursor: pointer
+    }
+
+    /* tables */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      color: #ddd
+    }
+
+    th,
+    td {
+      padding: 8px;
+      border-bottom: 1px dashed rgba(255, 255, 255, 0.02);
+      text-align: left;
+      font-size: 0.95rem
+    }
+
+    th {
+      color: var(--muted);
+      font-weight: 600
+    }
+
+    /* progress */
+    .progress {
+      height: 14px;
+      background: rgba(255, 255, 255, 0.03);
+      border-radius: 10px;
+      overflow: hidden
+    }
+
+    .progress>i {
+      display: block;
+      height: 100%;
+      background: linear-gradient(90deg, var(--gold), #e6c200);
+      width: 0%;
+      transition: width .9s cubic-bezier(.2, .9, .2, 1)
+    }
+
+    /* small responsive */
+    @media(max-width:980px) {
+      .container {
+        grid-template-columns: 1fr;
+        padding: 18px
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="brand">
+      <div class="logo">BM</div>
+      <div>
+        <div class="title">AKAA</div>
+        <div class="tag">managed money is good money</div>
+      </div>
+    </div>
+    <nav>
+      <button id="nav-expenses" data-target="expenses">Expenses</button>
+      <button id="nav-savings" data-target="savings">Savings</button>
+      <button id="nav-reports" data-target="reports">Reports</button>
+      <button id="nav-tools" data-target="tools">Tools</button>
+      <button id="nav-login" data-target="login">Login</button>
+      <a href="index.html" class="nav-home">Home</a>
+    </nav>
+  </header>
+
+  <div class="container">
+    <aside>
+      <div class="userbox">
+        <div class="avatar">Y</div>
+        <div>
+          <div style="font-weight:700">You</div>
+          <div class="small">Member since 2025</div>
+        </div>
+      </div>
+
+      <div class="panel smalltxt">
+        <div style="font-weight:700;color:var(--gold);margin-bottom:6px">Quick Summary</div>
+        <div class="muted">Income</div>
+        <div class="bignum" id="side-income">0</div>
+        <div class="muted">Expenses</div>
+        <div class="bignum" id="side-expenses">0</div>
+        <div class="muted">Net</div>
+        <div class="bignum" id="side-net">0</div>
+      </div>
+
+      <div style="height:12px"></div>
+      <div class="navlist">
+        <button data-target="dashboard">Open Dashboard</button>
+        <button data-target="expenses">Record Expense</button>
+        <button data-target="savings">Add Goal</button>
+        <button data-target="reports">View Reports</button>
+      </div>
+
+      <div style="height:14px"></div>
+      <div class="smalltxt muted">Theme</div>
+      <div style="display:flex;gap:8px;margin-top:8px">
+        <button class="ghost" onclick="resetBudget()">Reset</button>
+        <button class="ghost" onclick="exportBudget()">Export</button>
+      </div>
+    </aside>
+
+    <main>
+      <!-- Dashboard -->
+      <section id="dashboard" class="panel page">
+        <h2>Dashboard</h2>
+        <div class="row" style="margin-bottom:12px">
+          <div class="card">
+            <div class="muted">Total Income</div>
+            <div class="bignum" id="totalIncome">0</div>
+            <div class="smalltxt" style="margin-top:8px">Add income quickly below</div>
+            <div style="display:flex;gap:8px;margin-top:10px">
+              <input id="quickIncome" type="number" placeholder="Amount" />
+              <button class="cta" onclick="addQuickIncome()">Add</button>
+            </div>
+          </div>
+          <div class="card">
+            <div class="muted">Total Expenses</div>
+            <div class="bignum" id="totalExpenses">0</div>
+            <div class="smalltxt" style="margin-top:8px">Recent expenses:</div>
+            <div id="recentList" style="margin-top:8px" class="smalltxt muted">No expenses yet</div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <div>
+              <div class="muted">Net Balance</div>
+              <div class="bignum" id="netBalance">0</div>
+            </div>
+            <div style="width:360px">
+              <div class="muted">Savings progress</div>
+              <div class="progress" style="margin-top:8px"><i id="savingsFill"></i></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Expenses -->
+      <section id="expenses" class="panel page" style="display:none">
+        <h2>Expenses</h2>
+        <div style="display:flex;gap:12px;flex-wrap:wrap">
+          <div style="flex:1;min-width:260px">
+            <label>Category</label>
+            <select id="expCat">
+              <option>Food</option>
+              <option>Rent</option>
+              <option>Transport</option>
+              <option>Entertainment</option>
+              <option>Other</option>
+            </select>
+            <label>Amount</label>
+            <input id="expAmt" type="number" placeholder="0.00" />
+            <label>Date</label>
+            <input id="expDate" type="text" placeholder="YYYY-MM-DD" />
+            <button class="cta" onclick="addExpense()">Add Expense</button>
+          </div>
+          <div style="flex:1;min-width:300px">
+            <div class="muted">Expense history</div>
+            <div style="height:12px"></div>
+            <table id="expTable">
+              <thead>
+                <tr>
+                  <th>Category</th>
+                  <th>Amount</th>
+                  <th>Date</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Savings -->
+      <section id="savings" class="panel page" style="display:none">
+        <h2>Savings Goals</h2>
+        <div style="display:flex;gap:12px;flex-wrap:wrap">
+          <div style="flex:1;min-width:260px">
+            <label>Goal name</label>
+            <input id="goalName" type="text" placeholder="Emergency Fund" />
+            <label>Target amount</label>
+            <input id="goalTarget" type="number" placeholder="1000" />
+            <label>Current saved</label>
+            <input id="goalSaved" type="number" placeholder="200" />
+            <button class="cta" onclick="addGoal()">Add Goal</button>
+          </div>
+          <div style="flex:1;min-width:300px">
+            <div class="muted">Goals</div>
+            <div id="goalsList" style="margin-top:12px"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Reports -->
+      <section id="reports" class="panel page" style="display:none">
+        <h2>Reports & Insights</h2>
+        <div class="panel">
+          <div class="muted">Monthly Summary</div>
+          <div style="display:flex;gap:12px;margin-top:10px">
+            <div class="card">
+              <div class="muted">Income</div>
+              <div id="repIncome" class="bignum">0</div>
+            </div>
+            <div class="card">
+              <div class="muted">Expenses</div>
+              <div id="repExpenses" class="bignum">0</div>
+            </div>
+            <div class="card">
+              <div class="muted">Net</div>
+              <div id="repNet" class="bignum">0</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="muted">Category Breakdown</div>
+          <div id="catBreak" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"></div>
+        </div>
+      </section>
+
+      <!-- Tools -->
+      <section id="tools" class="panel page" style="display:none">
+        <h2>Tools</h2>
+        <div style="display:flex;gap:12px;flex-wrap:wrap">
+          <div style="flex:1;min-width:260px" class="card">
+            <div class="muted">Debt Payoff Calculator</div>
+            <label>Debt amount</label><input id="debtAmt" type="number" />
+            <label>Monthly payment</label><input id="debtPay" type="number" />
+            <label>Interest % annual</label><input id="debtRate" type="number" />
+            <button class="cta" onclick="calcDebt()">Calculate</button>
+            <div id="debtResult" class="smalltxt" style="margin-top:8px"></div>
+          </div>
+
+          <div style="flex:1;min-width:260px" class="card">
+            <div class="muted">Savings Growth (simple)</div>
+            <label>Monthly deposit</label><input id="svDeposit" type="number" />
+            <label>Months</label><input id="svMonths" type="number" />
+            <label>Monthly interest %</label><input id="svRate" type="number" />
+            <button class="cta" onclick="calcSavings()">Estimate</button>
+            <div id="svResult" class="smalltxt" style="margin-top:8px"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Login -->
+      <!-- Login (replace existing login section) -->
+      <section id="login" class="panel page" style="display:none">
+        <h2>Account</h2>
+
+        <div style="display:flex;gap:12px;flex-wrap:wrap">
+          <div style="flex:1;min-width:300px">
+            <div style="margin-bottom:12px">
+              <label>Email</label>
+              <input id="authEmail" type="text" placeholder="you@example.com" />
+            </div>
+
+            <div style="margin-bottom:12px">
+              <label>Password</label>
+              <input id="authPassword" type="password" placeholder="Choose a strong password" />
+            </div>
+
+            <div style="display:flex;gap:8px;margin-top:6px">
+              <button class="cta" onclick="handleRegister()">Register</button>
+              <button class="ghost" onclick="handleLogin()">Sign in</button>
+              <button class="ghost" id="btn-logout" onclick="handleLogout()" style="display:none">Sign out</button>
+            </div>
+
+            <div id="authMsg" class="smalltxt" style="margin-top:12px;color:var(--muted)"></div>
+          </div>
+
+          <div style="flex:1;min-width:300px">
+            <div class="muted">Account Info</div>
+            <div id="accountInfo" style="margin-top:12px">
+              <div class="smalltxt">No user signed in</div>
+            </div>
+
+            <div style="height:12px"></div>
+            <div class="muted">Notes</div>
+            <div class="smalltxt" style="margin-top:8px;color:var(--muted)">
+              This demo stores minimal user records locally for development and testing. For production, use a secure
+              backend and proper authentication providers.
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    // Central budget data
+    let budgetData = {
+      income: 0,
+      expenses: [], // {id, category, amount, date}
+      savingsGoals: [], // {id,name,target,saved}
+    };
+
+    // Navigation
+    document.querySelectorAll('nav button, .navlist button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+        const t = btn.dataset.target;
+        if (t) {
+          const navbtn = document.querySelector(`[data-target="${t}"]`);
+          if (navbtn) navbtn.classList.add('active');
+          showPage(t);
+        }
+      });
+    });
+
+    function showPage(id) {
+      document.querySelectorAll('.page').forEach(p => p.style.display = 'none');
+      const el = document.getElementById(id);
+      if (el) el.style.display = 'block';
+    }
+
+    // Utilities
+    function format(n) { return Number(n).toLocaleString(undefined, { maximumFractionDigits: 2 }); }
+    function uid() { return Math.random().toString(36).substr(2, 9); }
+
+    // Quick Income
+    function addQuickIncome() {
+      const v = parseFloat(document.getElementById('quickIncome').value) || 0;
+      if (v <= 0) return;
+      budgetData.income += v;
+      document.getElementById('quickIncome').value = '';
+      refreshUI();
+      pulse('#totalIncome');
+    }
+
+    // Expenses
+    function addExpense() {
+      const cat = document.getElementById('expCat').value;
+      const amt = parseFloat(document.getElementById('expAmt').value) || 0;
+      let date = document.getElementById('expDate').value || new Date().toISOString().slice(0, 10);
+      if (amt <= 0) return;
+      const e = { id: uid(), category: cat, amount: amt, date };
+      budgetData.expenses.unshift(e);
+      document.getElementById('expAmt').value = ''; document.getElementById('expDate').value = '';
+      refreshUI();
+      pulseRow(e.id);
+    }
+
+    function removeExpense(id) {
+      budgetData.expenses = budgetData.expenses.filter(x => x.id !== id);
+      refreshUI();
+    }
+
+    // Goals
+    function addGoal() {
+      const name = document.getElementById('goalName').value || 'Goal';
+      const target = parseFloat(document.getElementById('goalTarget').value) || 0;
+      const saved = parseFloat(document.getElementById('goalSaved').value) || 0;
+      if (target <= 0) return;
+      budgetData.savingsGoals.push({ id: uid(), name, target, saved });
+      document.getElementById('goalName').value = ''; document.getElementById('goalTarget').value = ''; document.getElementById('goalSaved').value = '';
+      refreshUI();
+    }
+
+    function incGoal(id, amt) {
+      const g = budgetData.savingsGoals.find(x => x.id === id);
+      if (!g) return;
+      g.saved += amt;
+      if (g.saved > g.target) g.saved = g.target;
+      refreshUI();
+    }
+    function delGoal(id) {
+      budgetData.savingsGoals = budgetData.savingsGoals.filter(x => x.id !== id);
+      refreshUI();
+    }
+
+    // Tools
+    function calcDebt() {
+      const debt = parseFloat(document.getElementById('debtAmt').value) || 0;
+      const pay = parseFloat(document.getElementById('debtPay').value) || 0;
+      const rate = parseFloat(document.getElementById('debtRate').value) || 0;
+      if (debt <= 0 || pay <= 0) { document.getElementById('debtResult').innerText = 'Enter valid numbers'; return; }
+      const monthlyRate = rate / 100 / 12;
+      let months = 0, balance = debt;
+      while (balance > 0 && months < 1200) {
+        balance = balance * (1 + monthlyRate) - pay;
+        months++;
+        if (months > 1200) break;
+      }
+      const years = Math.floor(months / 12);
+      document.getElementById('debtResult').innerText = months >= 1200 ? 'Long payoff or insufficient payment' : `Payoff in ${months} months (${years}y ${months % 12}m)`;
+    }
+
+    function calcSavings() {
+      const m = parseFloat(document.getElementById('svDeposit').value) || 0;
+      const months = parseInt(document.getElementById('svMonths').value) || 0;
+      const r = parseFloat(document.getElementById('svRate').value) || 0;
+      if (months <= 0) { document.getElementById('svResult').innerText = 'Enter months > 0'; return; }
+      const monthlyRate = r / 100;
+      let total = 0;
+      for (let i = 0; i < months; i++) { total = (total + m) * (1 + monthlyRate); }
+      document.getElementById('svResult').innerText = `Estimated: ${format(total)}`;
+    }
+
+    // Reports: simple category breakdown
+    function calcReports() {
+      const totalInc = budgetData.income;
+      const totalExp = budgetData.expenses.reduce((s, e) => s + e.amount, 0);
+      const net = totalInc - totalExp;
+      document.getElementById('repIncome').innerText = format(totalInc);
+      document.getElementById('repExpenses').innerText = format(totalExp);
+      document.getElementById('repNet').innerText = format(net);
+      // category
+      const cat = {};
+      budgetData.expenses.forEach(e => { cat[e.category] = (cat[e.category] || 0) + e.amount; });
+      const wrap = document.getElementById('catBreak'); wrap.innerHTML = '';
+      for (const k in cat) {
+        const pct = totalExp > 0 ? Math.round(cat[k] / totalExp * 100) : 0;
+        const div = document.createElement('div'); div.style.minWidth = '160px'; div.style.flex = '0 0 200px';
+        div.innerHTML = `<div style="font-weight:700">${k} <span style="color:var(--muted);font-weight:500">(${pct}%)</span></div>
+        <div class="progress" style="margin-top:8px"><i style="width:${pct}%"></i></div>
+        <div class="smalltxt" style="margin-top:6px;color:var(--muted)">${format(cat[k])}</div>`;
+        wrap.appendChild(div);
+      }
+    }
+
+    // UI refresh
+    function refreshUI() {
+      // side quick
+      const totalExp = budgetData.expenses.reduce((s, e) => s + e.amount, 0);
+      const net = budgetData.income - totalExp;
+      document.getElementById('side-income').innerText = format(budgetData.income);
+      document.getElementById('side-expenses').innerText = format(totalExp);
+      document.getElementById('side-net').innerText = format(net);
+      document.getElementById('totalIncome').innerText = format(budgetData.income);
+      document.getElementById('totalExpenses').innerText = format(totalExp);
+      document.getElementById('netBalance').innerText = format(net);
+
+      // recent
+      const recent = budgetData.expenses.slice(0, 4);
+      const recentEl = document.getElementById('recentList');
+      recentEl.innerHTML = recent.length ? recent.map(r => `${r.category}: ${format(r.amount)}`).join(' • ') : 'No expenses yet';
+
+      // expenses table
+      const tbody = document.querySelector('#expTable tbody'); tbody.innerHTML = '';
+      for (const e of budgetData.expenses) {
+        const tr = document.createElement('tr');
+        tr.id = 'row-' + e.id;
+        tr.innerHTML = `<td>${e.category}</td><td>${format(e.amount)}</td><td>${e.date}</td>
+          <td style="text-align:right"><button class="ghost" onclick="removeExpense('${e.id}')">Delete</button></td>`;
+        tbody.appendChild(tr);
+      }
+
+      // goals
+      const gl = document.getElementById('goalsList'); gl.innerHTML = '';
+      for (const g of budgetData.savingsGoals) {
+        const pct = Math.round((g.saved / g.target) * 100);
+        const card = document.createElement('div'); card.style.marginBottom = '12px';
+        card.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center">
+          <div><strong>${g.name}</strong><div class="smalltxt">${format(g.saved)} / ${format(g.target)}</div></div>
+          <div style="text-align:right">
+            <div class="smalltxt">${pct}%</div>
+            <div class="progress" style="width:120px;margin-top:8px"><i style="width:${pct}%"></i></div>
+          </div>
+        </div>
+        <div style="margin-top:8px;display:flex;gap:8px">
+          <button class="ghost" onclick="incGoal('${g.id}', 50)">+50</button>
+          <button class="ghost" onclick="incGoal('${g.id}', 100)">+100</button>
+          <button class="ghost" onclick="delGoal('${g.id}')">Remove</button>
+        </div>`;
+        gl.appendChild(card);
+      }
+
+      // savings progress fill
+      const totalTarget = budgetData.savingsGoals.reduce((s, g) => s + g.target, 0);
+      const totalSaved = budgetData.savingsGoals.reduce((s, g) => s + g.saved, 0);
+      const fillPct = totalTarget > 0 ? Math.round(totalSaved / totalTarget * 100) : 0;
+      document.getElementById('savingsFill').style.width = fillPct + '%';
+
+      // reports
+      calcReports();
+    }
+
+    // small UI helpers
+    function pulse(sel) {
+      const el = document.querySelector(sel);
+      if (!el) return;
+      el.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.04)' }, { transform: 'scale(1)' }], { duration: 420 });
+    }
+    function pulseRow(id) {
+      const r = document.getElementById('row-' + id);
+      if (!r) return;
+      r.animate([{ background: 'rgba(255,215,0,0.06)' }, { background: 'transparent' }], { duration: 900 });
+    }
+
+    // Export / Reset (simple)
+    function exportBudget() {
+      const txt = JSON.stringify(budgetData, null, 2);
+      const blob = new Blob([txt], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a'); a.href = url; a.download = 'budget.json'; a.click();
+      URL.revokeObjectURL(url);
+    }
+    function resetBudget() {
+      if (!confirm) { budgetData = { income: 0, expenses: [], savingsGoals: [] }; refreshUI(); return; }
+    }
+
+    // Fake login
+    // --- Auth helpers (client-side demo only) ---
+    const USER_STORE_KEY = 'bm_users_v1';
+    const CURR_USER_KEY = 'bm_current_user';
+
+    // Utility: encode string to ArrayBuffer
+    async function strToBuffer(str) {
+      const enc = new TextEncoder();
+      return enc.encode(str);
+    }
+
+    // Utility: SHA-256 hash hex
+    async function hashPassword(password, salt) {
+      const msg = await strToBuffer(password + '|' + salt);
+      const hashBuf = await crypto.subtle.digest('SHA-256', msg);
+      const bytes = new Uint8Array(hashBuf);
+      return Array.from(bytes).map(b => b.toString(16).padStart(2, '0')).join('');
+    }
+
+    function loadUsers() {
+      try {
+        return JSON.parse(localStorage.getItem(USER_STORE_KEY) || '{}');
+      } catch (e) { return {}; }
+    }
+    function saveUsers(users) {
+      localStorage.setItem(USER_STORE_KEY, JSON.stringify(users));
+    }
+
+    function setCurrentUser(email) {
+      localStorage.setItem(CURR_USER_KEY, email);
+      refreshAuthUI();
+    }
+    function clearCurrentUser() {
+      localStorage.removeItem(CURR_USER_KEY);
+      refreshAuthUI();
+    }
+    function getCurrentUser() {
+      return localStorage.getItem(CURR_USER_KEY) || null;
+    }
+
+    async function handleRegister() {
+      const email = (document.getElementById('authEmail').value || '').trim().toLowerCase();
+      const pw = document.getElementById('authPassword').value || '';
+      const msgEl = document.getElementById('authMsg');
+      msgEl.style.color = 'var(--muted)';
+      if (!email || !pw) { msgEl.innerText = 'Enter email and password'; return; }
+      const users = loadUsers();
+      if (users[email]) { msgEl.innerText = 'Account already exists. Sign in instead.'; return; }
+      const salt = Math.random().toString(36).slice(2, 10);
+      const hash = await hashPassword(pw, salt);
+      users[email] = { salt, hash, createdAt: new Date().toISOString() };
+      saveUsers(users);
+      setCurrentUser(email);
+      msgEl.style.color = '#7dd67d';
+      msgEl.innerText = 'Registered and signed in';
+      document.getElementById('authPassword').value = '';
+      refreshUI();
+    }
+
+    async function handleLogin() {
+      const email = (document.getElementById('authEmail').value || '').trim().toLowerCase();
+      const pw = document.getElementById('authPassword').value || '';
+      const msgEl = document.getElementById('authMsg');
+      msgEl.style.color = 'var(--muted)';
+      if (!email || !pw) { msgEl.innerText = 'Enter email and password'; return; }
+      const users = loadUsers();
+      const rec = users[email];
+      if (!rec) { msgEl.innerText = 'No account found. Register first.'; return; }
+      const hash = await hashPassword(pw, rec.salt);
+      if (hash === rec.hash) {
+        setCurrentUser(email);
+        msgEl.style.color = '#7dd67d';
+        msgEl.innerText = 'Signed in';
+        document.getElementById('authPassword').value = '';
+        refreshUI();
+      } else {
+        msgEl.style.color = '#ffb3b3';
+        msgEl.innerText = 'Invalid credentials';
+      }
+    }
+
+    function handleLogout() {
+      clearCurrentUser();
+      document.getElementById('authMsg').innerText = 'Signed out';
+      refreshUI();
+    }
+
+    // Update account UI
+    function refreshAuthUI() {
+      const info = document.getElementById('accountInfo');
+      const email = getCurrentUser();
+      const btn = document.getElementById('btn-logout');
+      if (email) {
+        info.innerHTML = `<div style="font-weight:700;color:var(--gold)">${email}</div>
+      <div class="smalltxt muted">Signed in (local demo)</div>`;
+        btn.style.display = 'inline-block';
+      } else {
+        info.innerHTML = `<div class="smalltxt">No user signed in</div>`;
+        btn.style.display = 'none';
+      }
+      // reflect user into aside avatar
+      const avatar = document.querySelector('.avatar');
+      if (avatar) avatar.innerText = email ? email[0].toUpperCase() : 'Y';
+    }
+
+    // Call once at initialization
+    refreshAuthUI();    // Initialize
+    refreshUI();
+    showPage('dashboard');
+  </script>
+</body>
+
+</html>

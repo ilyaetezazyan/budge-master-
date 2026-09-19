@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Budget Master</title>
+  <link rel="stylesheet" />
+  <style>
+    body {
+  margin: 0;
+  font-family: 'Montserrat', sans-serif;
+  background-color: #0a0a0a;
+  color: #f0f0f0;
+}
+
+header {
+  text-align: center;
+  padding: 2rem;
+  background: linear-gradient(to right, #FFD700, #0a0a0a);
+}
+
+.title {
+  font-size: 3rem;
+  color: #FFD700;
+}
+
+.tagline {
+  font-style: italic;
+  color: #ccc;
+}
+
+a {
+  color: black;
+  text-decoration: none;
+  margin: 0 1rem;
+  transition: color 0.3s ease;
+  background: linear-gradient(to right, #FFD700, #ab9100);  
+}
+
+.intro {
+  color: #FFD700;
+  text-align: center;
+  padding: 3rem;
+  animation: fadeIn 2s ease-in;
+}
+
+button {
+  background-color: #FFD700;
+  border: none;
+  padding: 1rem 2rem;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+button:hover {
+  transform: scale(1.1);
+}
+
+footer {
+  text-align: center;
+  padding: 1rem;
+  background-color: #111;
+  color: #888;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+  </style>
+</head>
+<body>
+  <header>
+    <h1 class="title">💸 Budget Master</h1>
+    <p class="tagline">Avoiding bankruptcy since 1945</p>
+  </header>
+
+
+  <main>
+    <section class="intro">
+      <h2>Welcome to your financial fortress</h2>
+      <p>Track your income, tame your expenses, and conquer your savings goals—all in one place.</p>
+      <a href="dashboard.html">Get Started</a>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2025 Budget Master. Built for brilliance.</p>
+  </footer>
+
+</body>
+</html>
